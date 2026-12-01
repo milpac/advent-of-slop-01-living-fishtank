@@ -103,9 +103,7 @@ export function makeTank(water: HTMLElement, landscape: HTMLElement, shoal: HTML
   resize();
   const stock: [Species, number, number, number, number, number][] = [
     ['betta', 179, .34, .40, 23, 1], ['angel', 95, .18, .56, 16, 1],
-    ['angel', 69, .79, .64, 18, -1], ['danio', 85, .72, .24, 21, -1],
-    ['danio', 63, .82, .31, 24, -1], ['tetra', 61, .48, .46, 26, 1],
-    ['tetra', 52, .54, .56, 26, 1], ['tetra', 47, .58, .48, 24, 1],
+    ['danio', 85, .72, .24, 21, -1], ['tetra', 61, .48, .46, 26, 1],
   ];
   stock.forEach(([kind, width, x, y, speed, face], i) => add(fishArt(kind, i), width, x, y, speed, face));
   new ResizeObserver(() => { if (w !== water.clientWidth || h !== water.clientHeight) resize(); }).observe(water);
