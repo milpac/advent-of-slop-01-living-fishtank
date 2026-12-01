@@ -10,7 +10,9 @@ function scales(x: number, y: number, cols: number, rows: number, step: number) 
   return `<g fill="none" stroke="#fff" opacity=".37" stroke-width=".8">${series(rows, row => series(cols, col => `<path d="M${x + col * step + (row % 2) * step / 2} ${y + row * step * .7}q${step * .42} ${step * .41} ${step * .8} -.3"/>`))}</g>`;
 }
 
-export function fishArt(species: Species, id: number): string {
+export type FishStyle = { hue: number; pattern: string };
+
+export function fishArt(species: Species, id: number, style?: FishStyle): string {
   const fill = (name: string) => `url(#${name}${id})`;
   const gradient = (name: string, colors: string[]) => `<linearGradient id="${name}${id}" x1=".2" y1="0" x2=".7" y2="1">${colors.map((c, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   let defs: string, art: string, box: string;
@@ -49,10 +51,15 @@ export function fishArt(species: Species, id: number): string {
   } else {
     box = '0 0 102 52';
     const blue = species === 'tetra';
-    defs = gradient('body', blue ? ['#d2ebe8', '#56cddd', '#42679b', '#a8bbce'] : ['#f0e2b2', '#e9bc67', '#a77658', '#d2b798']);
-    art = `<path d="M24 24L3 10Q7 23 3 27L2 42L24 30Z M43 16L54 4L62 15M42 36L56 47L65 37" fill="${blue ? '#92afb9' : '#dfb776'}" opacity=".85"/>
+    const palette = style ? [83, 61, 43, 74].map(light => `hsl(${style.hue} 66% ${light}%)`) :
+      blue ? ['#d2ebe8', '#56cddd', '#42679b', '#a8bbce'] : ['#f0e2b2', '#e9bc67', '#a77658', '#d2b798'];
+    const stripe = `<path d="M26 26Q57 17 80 19M33 29Q65 23 83 24M45 32Q66 29 77 29" fill="none" stroke="#302a35" opacity=".69" stroke-width="2"/>`;
+    const marking = style ? (style.pattern === 'Spots' ? `<g fill="#302a35" opacity=".69">${series(7, i => `<circle cx="${35 + i * 6.5}" cy="${i % 2 ? 23 : 28}" r="2.4"/>`)}</g>` : style.pattern === 'Stripes' ? stripe : '') :
+      blue ? `<path d="M21 27Q58 22 84 20" fill="none" stroke="#9cffff" stroke-width="3"/><path d="M22 29Q39 28 57 26L56 36Q39 37 22 29" fill="#f56568"/>` : stripe;
+    defs = gradient('body', palette);
+    art = `<path d="M24 24L3 10Q7 23 3 27L2 42L24 30Z M43 16L54 4L62 15M42 36L56 47L65 37" fill="${style ? palette[1] : blue ? '#92afb9' : '#dfb776'}" opacity=".85"/>
       <path d="M18 22Q32 24 45 17Q67 7 85 16Q92 18 98 25L94 28Q78 38 60 39Q46 40 33 32Q24 29 18 31Z" fill="${fill('body')}" stroke="${blue ? '#4b6982' : '#956d44'}" stroke-width="1"/>
-      ${blue ? `<path d="M21 27Q58 22 84 20" fill="none" stroke="#9cffff" stroke-width="3"/><path d="M22 29Q39 28 57 26L56 36Q39 37 22 29" fill="#f56568"/>` : `<path d="M26 26Q57 17 80 19M33 29Q65 23 83 24M45 32Q66 29 77 29" fill="none" stroke="#684e50" stroke-width="2"/>`}
+      ${marking}
       <path d="M78 20Q84 26 78 32M67 28l-9 5 12 -2" fill="none" stroke="#465161" stroke-width="1"/>
       ${scales(46, 18, 6, 2, 4)}${eye(88, 21, 3.3)}`;
   }

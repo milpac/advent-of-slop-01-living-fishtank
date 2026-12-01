@@ -3,81 +3,46 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Living fishtank · Stillwater Drawing Club</title>
-    <meta name="description" content="Draw a fish and watch it swim through a black-and-white aquarium with a curious Siamese fighting fish." />
+    <title>Living fishtank</title>
+    <meta name="description" content="Add colorful fish to a black-and-white aquarium and watch the school scatter when the Siamese fighting fish gives chase." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Living fishtank · Stillwater Drawing Club" />
-    <meta property="og:description" content="An aquarium in black and white. Its only color comes from the fish, including the ones you draw." />
+    <meta property="og:title" content="Living fishtank" />
+    <meta property="og:description" content="Pick a fish and let it swim. Watch the red-finned betta dart through a monochrome underwater garden." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./stillwater.svg" type="image/svg+xml" />
+    <link rel="icon" href="./fish.svg" type="image/svg+xml" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <header class="masthead wrap">
-      <div class="brand">
-        <svg viewBox="0 0 42 36" width="38" height="33" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M2 12Q10 1 20 9T40 6M2 19Q10 8 20 16T40 13M2 26Q10 15 20 23T40 20"/>
-        </svg>
-        Stillwater <span class="division">Drawing Club</span>
+    <main>
+      <header>
+        <h1>Living <em>fishtank</em></h1>
+        <div class="controls">
+          <button type="button" class="primary" id="open-picker">Add a fish</button>
+          <button type="button" id="motion">Pause</button>
+        </div>
+        <advent-badge day="1"></advent-badge>
+      </header>
+      <div id="water" role="img" aria-label="Colorful fish swim among monochrome plants and rocks. The red-finned Siamese fighting fish darts after its neighbors, who scatter unharmed.">
+        <div id="scenery" aria-hidden="true"></div>
+        <div id="shoal" aria-hidden="true"></div>
       </div>
-      <advent-badge day="1"></advent-badge>
-    </header>
-    <main class="wrap">
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow"><span class="rule"></span> Interactive exhibit &nbsp;/&nbsp; No. 001</p>
-          <h1 id="page-title">Living <em>fishtank.</em></h1>
-          <p class="lede">A world in black and white, except for the fish. Draw one and let it swim.</p>
-        </div>
-        <button id="open-studio" class="primary">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 20 1-5L16 4q1-1 2 0l2 2q1 1 0 2L9 19zM14 6l4 4M5 15l4 4"/></svg>
-          Draw a fish
-        </button>
-      </section>
-      <figure class="aquarium">
-        <div id="water" role="img" aria-label="Planted monochrome aquarium with colorful swimming fish, including a long-finned Siamese fighting fish.">
-          <div id="scenery" aria-hidden="true"></div>
-          <div id="shoal" aria-hidden="true"></div>
-          <div class="tank-plate"><span class="cross">✳</span> Tank 01 <span>/</span> Freshwater</div>
-          <span class="glass-mark mark-tl"></span><span class="glass-mark mark-tr"></span>
-          <span class="glass-mark mark-bl"></span><span class="glass-mark mark-br"></span>
-        </div>
-        <figcaption class="instrument">
-          <span class="readout"><i id="signal"></i><strong id="feed-state">Live view</strong><span class="divider"></span><span id="census"></span></span>
-          <button type="button" class="transport" id="motion"><span class="transport-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span></button>
-        </figcaption>
-      </figure>
-      <aside class="note">
-        <span class="eyebrow">Field note &nbsp;/&nbsp; 01</span>
-        <p>Look for the flowing red fins. Our Siamese fighting fish likes a little chase, but never harms its neighbors.</p>
-      </aside>
-      <p class="sr-only" role="status" id="announcement"></p>
+      <span class="sr-only" role="status" id="announcement"></span>
     </main>
-    <dialog id="studio" aria-labelledby="studio-title">
-      <div class="dialog-body">
-        <div class="dialog-top"><span class="eyebrow"><span class="rule"></span> Stillwater &nbsp;/&nbsp; Drawing desk</span><button id="close-studio" aria-label="Close drawing desk" class="icon-button">×</button></div>
-        <h2 id="studio-title">Draw <em>a fish.</em></h2>
-        <p class="instructions" id="pad-help">Draw its outline facing right. The ends join up when you lift your pen. Draw again to add markings.</p>
-        <div class="paper">
-          <svg id="pad" viewBox="0 0 360 150" tabindex="0" role="group" aria-label="Fish drawing pad" aria-describedby="pad-help keys">
-            <g id="guide" aria-hidden="true"><path d="M70 78Q157 5 248 57Q296 81 252 96Q171 137 70 78Z"/><circle cx="248" cy="72" r="3"/></g>
-            <g id="sketch"></g><circle id="pen" cx="70" cy="78" r="4"/>
-          </svg>
-          <div class="paper-foot"><span class="eyebrow">Sketch pad &nbsp;/&nbsp; Side view</span><button type="button" id="undo" disabled>↶ Undo stroke</button></div>
+    <dialog aria-labelledby="picker-title" id="picker">
+      <form method="dialog">
+        <h2 id="picker-title">Add a fish</h2>
+        <div id="preview" aria-hidden="true"></div>
+        <label>Color<select id="color"><option value="181">Turquoise</option><option value="15">Coral</option><option value="42">Gold</option><option value="270">Violet</option></select></label>
+        <label>Size<select id="size"><option value="64">Small</option><option value="100" selected>Medium</option><option value="140">Large</option></select></label>
+        <label>Pattern<select id="pattern"><option>Plain</option><option>Stripes</option><option>Spots</option></select></label>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button>
+          <button class="primary" type="submit">Add to tank</button>
         </div>
-        <p class="key-tip" id="keys">Keyboard: focus the pad, move with arrow keys, and press Space to start or finish a stroke.</p>
-        <div class="settings">
-          <fieldset><legend>01 &nbsp; Color</legend><div class="choices" id="inks"></div></fieldset>
-          <fieldset><legend>02 &nbsp; Size</legend><div class="choices">
-            <label><input type="radio" name="size" value="small">S</label><label><input type="radio" name="size" value="medium" checked>M</label><label><input type="radio" name="size" value="large">L</label>
-          </div></fieldset>
-          <fieldset><legend>03 &nbsp; Features</legend><div class="choices"><label><input id="eye" type="checkbox" checked>Eye</label><label><input id="fan" type="checkbox">Fan tail</label></div></fieldset>
-        </div>
-        <div class="dialog-foot"><span id="sketch-status" role="status">Draw an outline to begin.</span><button class="primary" id="release" disabled>Release fish <span aria-hidden="true">→</span></button></div>
-      </div>
+      </form>
     </dialog>
   </body>
 </html>

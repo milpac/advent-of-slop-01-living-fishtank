@@ -1,6 +1,6 @@
 // The landscape is laid out in tank-height units so the plants keep their shape on narrow screens.
-export function scenery(width: number): string {
-  const w = Math.round(width), h = 420;
+export function scenery(width: number, height: number): string {
+  const w = Math.round(width), h = Math.round(height);
   let seed = 61;
   const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const between = (lo: number, hi: number) => lo + random() * (hi - lo);
@@ -52,7 +52,7 @@ export function scenery(width: number): string {
     ${repeat(Math.round(w / 3), () => `<circle cx="${random() * w}" cy="${random() * h}" r="${between(.3, 1.4)}" fill="#fff" opacity="${between(.06, .33)}"/>`)}
     ${repeat(Math.ceil(w / 26), i => { const x = i * 26; return grass(x, bed(x), between(40, 130) * (.8 + .33 * Math.cos(x / 60)), '#383838', 5); })}
     ${[.04, .13, .88, .97].map((r, i) => grass(r * w, bed(r * w) + 4, [240, 156, 192, 265][i]!, '#292929', 12)).join('')}
-    <path d="M0 ${bed(0)} ${repeat(Math.ceil(w / 8) + 1, i => `L${8 * i} ${bed(i * 8) + between(-2, 2)} `)}V420H0Z" fill="url(#sand)"/>
+    <path d="M0 ${bed(0)} ${repeat(Math.ceil(w / 8) + 1, i => `L${8 * i} ${bed(i * 8) + between(-2, 2)} `)}V${h}H0Z" fill="url(#sand)"/>
     ${repeat(Math.round(w * 1.25), () => {
       const x = random() * w, y = between(bed(x), h), r = between(.6, 3.2);
       return `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .52}" fill="${random() < .38 ? '#d1d1d1' : '#262626'}" opacity="${between(.38, .82)}"/>`;
@@ -64,7 +64,7 @@ export function scenery(width: number): string {
     ${plants(3, h + 8, 1.36)}${plants(w - 12, h + 9, 1.52)}
     ${repeat(Math.ceil(w / 30), () => { const x = between(0, w); return grass(x, bed(x) + between(2, 11), between(6, 26), '#303030', 5); })}
     ${[.045, .18, .86, .965].map(r => repeat(6, i => {
-      const x = w * r + between(-8, 8), y = 316 - i * between(16, 29), rad = between(1.6, 4.2);
+      const x = w * r + between(-8, 8), y = h - 104 - i * between(16, 29), rad = between(1.6, 4.2);
       return `<circle cx="${x}" cy="${y}" r="${rad}" fill="none" stroke="#ddd" stroke-opacity=".46" stroke-width=".8"/><circle cx="${x - rad * .3}" cy="${y - rad * .45}" r=".65" fill="#eee"/>`;
     })).join('')}
     <rect width="100%" height="100%" filter="url(#grain)" opacity=".075"/>
