@@ -4,19 +4,17 @@ const site = 'https://advent-of-slop.quesma.com';
 
 const css = `
   a {
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 2147483647;
-    padding: 0.35rem 0.7rem;
-    border-bottom-left-radius: 0.5rem;
-    background: #b8232f;
-    color: #f6ecd6;
-    font: 700 0.8125rem/1.2 system-ui, sans-serif;
+    display: inline-block;
+    padding: .5rem .7rem;
+    border: 1px solid #bbb;
+    border-radius: 2rem;
+    color: #242424;
+    font: 600 .68rem/1.2 system-ui, sans-serif;
     text-decoration: none;
   }
   a:hover {
-    background: #0f3b2d;
+    background: #252525;
+    color: white;
   }
 `;
 
@@ -30,7 +28,7 @@ class AdventBadge extends HTMLElement {
     style.textContent = css;
     const link = document.createElement('a');
     link.href = `${site}/day/${day}/`;
-    link.textContent = 'Advent of AI Slop';
+    link.textContent = `Advent of AI Slop · ${String(day).padStart(2, '0')} ↗`;
     link.title = `Made for day ${day} of Advent of AI Slop`;
     this.attachShadow({ mode: 'open' }).append(style, link);
   }
